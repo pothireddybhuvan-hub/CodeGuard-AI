@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+>
+
+<title>CodeGuard AI | Intelligent Code Review</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --bg: #020617;
+    --panel: #0f172a;
+    --border: #1e293b;
+
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+
+    --blue: #60a5fa;
+    --cyan: #22d3ee;
+    --green: #34d399;
+    --red: #f87171;
+    --purple: #a78bfa;
+
+}
+
+body {
+
+    font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+    background:
+
+    radial-gradient(
+        circle at 10% 0%,
+        #172554 0%,
+        transparent 30%
+    ),
+
+    radial-gradient(
+        circle at 90% 20%,
+        #083344 0%,
+        transparent 25%
+    ),
+
+    var(--bg);
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+}
+
+.navbar {
+
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 40px;
+
+    background:
+    rgba(2,6,23,0.9);
+
+    border-bottom:
+    1px solid
+    rgba(255,255,255,0.08);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+}
+
+.logo {
+
+    font-size: 23px;
+
+    font-weight: 800;
+
+    color: var(--blue);
+
+}
+
+.logo span {
+
+    color: var(--cyan);
+
+}
+
+.status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+.status-dot {
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow:
+    0 0 12px
+    #22c55e;
+
+}
+
+.hero {
+
+    text-align: center;
+
+    padding:
+    50px
+    20px
+    30px;
+
+}
+
+.hero h1 {
+
+    font-size: 43px;
+
+    background:
+
+    linear-gradient(
+        90deg,
+        var(--blue),
+        var(--cyan),
+        var(--purple)
+    );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+}
+
+.hero p {
+
+    max-width: 760px;
+
+    margin: 15px auto;
+
+    color: var(--muted);
+
+    line-height: 1.7;
+
+}
+
+.container {
+
+    width: 94%;
+
+    max-width: 1450px;
+
+    margin: auto;
+
+    padding-bottom: 70px;
+
+}
+
+.tabs {
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap: 8px;
+
+    background:
+    rgba(15,23,42,0.8);
+
+    border:
+    1px solid
+    var(--border);
+
+    padding: 7px;
+
+    border-radius: 13px;
+
+    margin-bottom: 25px;
+
+}
+
+.tab {
+
+    padding: 13px;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-weight: 700;
+
+}
+
+.tab.active {
+
+    color: white;
+
+    background:
+
+    linear-gradient(
+        90deg,
+        #1d4ed8,
+        #0891b2
+    );
+
+}
+
+.tab-content {
+
+    display: none;
+
+}
+
+.tab-content.active {
+
+    display: block;
+
+}
+
+.toolbar {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 18px;
+
+}
+
+.language-box {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--muted);
+
+}
+
+select {
+
+    background: #0f172a;
+
+    color: white;
+
+    border:
+    1px solid
+    #334155;
+
+    padding: 11px 16px;
+
+    border-radius: 8px;
+
+}
+
+.primary-btn {
+
+    border: none;
+
+    background:
+
+    linear-gradient(
+        90deg,
+        #2563eb,
+        #0891b2
+    );
+
+    color: white;
+
+    padding: 12px 22px;
+
+    border-radius: 8px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+.code-grid {
+
+    display: grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap: 20px;
+
+}
+
+.panel {
+
+    background:
+    rgba(15,23,42,0.9);
+
+    border:
+    1px solid
+    var(--border);
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+}
+
+.panel-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 15px 18px;
+
+    border-bottom:
+    1px solid
+    var(--border);
+
+}
+
+.original-title {
+
+    color: var(--red);
+
+    font-weight: 700;
+
+}
+
+.optimized-title {
+
+    color: var(--green);
+
+    font-weight: 700;
+
+}
+
+.badge {
+
+    padding: 5px 10px;
+
+    background: #1e293b;
+
+    border-radius: 20px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+}
+
+textarea {
+
+    width: 100%;
+
+    height: 430px;
+
+    resize: vertical;
+
+    border: none;
+
+    outline: none;
+
+    padding: 20px;
+
+    background: #020617;
+
+    color: #dbeafe;
+
+    font-family:
+    Consolas,
+    "Courier New",
+    monospace;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+#optimizedCode {
+
+    color: #a7f3d0;
+
+}
+
+.loader {
+
+    display: none;
+
+    margin: 20px 0;
+
+    padding: 20px;
+
+    text-align: center;
+
+    color: var(--cyan);
+
+    border:
+    1px solid
+    #155e75;
+
+    border-radius: 10px;
+
+}
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(5,1fr);
+
+    gap: 13px;
+
+    margin-top: 20px;
+
+}
+
+.stat-card {
+
+    background:
+    rgba(15,23,42,0.8);
+
+    border:
+    1px solid
+    var(--border);
+
+    border-radius: 11px;
+
+    padding: 17px;
+
+}
+
+.stat-label {
+
+    font-size: 11px;
+
+    color: var(--muted);
+
+    text-transform: uppercase;
+
+}
+
+.stat-value {
+
+    display: block;
+
+    margin-top: 7px;
+
+    font-size: 25px;
+
+    color: var(--cyan);
+
+}
+
+.dashboard {
+
+    display: grid;
+
+    grid-template-columns:
+    1.4fr 1fr;
+
+    gap: 20px;
+
+}
+
+.review-card {
+
+    background:
+    rgba(15,23,42,0.85);
+
+    border:
+    1px solid
+    var(--border);
+
+    border-radius: 13px;
+
+    padding: 22px;
+
+}
+
+.score-big {
+
+    font-size: 54px;
+
+    font-weight: 850;
+
+    color: var(--cyan);
+
+}
+
+.score-description {
+
+    color: var(--muted);
+
+}
+
+.summary-box {
+
+    color: #cbd5e1;
+
+    line-height: 1.8;
+
+}
+
+.issue {
+
+    background:
+    rgba(15,23,42,0.85);
+
+    border:
+    1px solid
+    var(--border);
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    margin-bottom: 13px;
+
+}
+
+.issue-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+}
+
+.severity {
+
+    padding: 5px 9px;
+
+    border-radius: 5px;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+}
+
+.severity.critical {
+
+    background: #7f1d1d;
+
+    color: #fecaca;
+
+}
+
+.severity.high {
+
+    background: #9a3412;
+
+    color: #fed7aa;
+
+}
+
+.severity.medium {
+
+    background: #854d0e;
+
+    color: #fef08a;
+
+}
+
+.severity.low {
+
+    background: #14532d;
+
+    color: #bbf7d0;
+
+}
+
+.issue-name {
+
+    font-weight: 750;
+
+}
+
+.issue-detail {
+
+    background: #020617;
+
+    border-radius: 8px;
+
+    padding: 13px;
+
+    margin-top: 9px;
+
+}
+
+.issue-detail strong {
+
+    color: var(--cyan);
+
+}
+
+.issue-detail p {
+
+    color: var(--muted);
+
+    margin-top: 5px;
+
+    line-height: 1.6;
+
+}
+
+.explain-grid,
+.complexity-grid,
+.feature-grid {
+
+    display: grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap: 20px;
+
+}
+
+.explain-card,
+.complexity-card,
+.feature-card {
+
+    background:
+    rgba(15,23,42,0.85);
+
+    border:
+    1px solid
+    var(--border);
+
+    border-radius: 13px;
+
+    padding: 22px;
+
+}
+
+.explain-card p,
+.feature-card p {
+
+    color: var(--muted);
+
+    line-height: 1.8;
+
+}
+
+.full {
+
+    grid-column:
+    1 / -1;
+
+}
+
+.complexity-row {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 12px 0;
+
+    border-bottom:
+    1px solid
+    var(--border);
+
+}
+
+.complexity-row span {
+
+    color: var(--muted);
+
+}
+
+.complexity-row strong {
+
+    color: var(--cyan);
+
+}
+
+.optimization-list {
+
+    display: grid;
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+}
+
+.optimization-card {
+
+    background:
+    rgba(6,78,59,0.28);
+
+    border:
+    1px solid
+    #047857;
+
+    border-radius: 13px;
+
+    padding: 22px;
+
+}
+
+.optimization-card h3 {
+
+    color: var(--green);
+
+}
+
+.optimization-card p {
+
+    color: #cbd5e1;
+
+    line-height: 1.7;
+
+    margin-top: 8px;
+
+}
+
+.algorithm-tag {
+
+    display: inline-block;
+
+    margin-top: 13px;
+
+    padding: 7px 13px;
+
+    background: #064e3b;
+
+    color: #a7f3d0;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+}
+
+.feature-icon {
+
+    font-size: 30px;
+
+    margin-bottom: 12px;
+
+}
+
+.feature-btn {
+
+    margin-top: 18px;
+
+    padding: 10px 17px;
+
+    border:
+    1px solid
+    #334155;
+
+    background: #0f172a;
+
+    color: white;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+}
+
+.chat-box {
+
+    margin-top: 20px;
+
+}
+
+.chat-input {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border:
+    1px solid
+    #334155;
+
+    background: #0f172a;
+
+    color: white;
+
+    border-radius: 7px;
+
+}
+
+.empty {
+
+    text-align: center;
+
+    padding: 35px;
+
+    color: #64748b;
+
+    background:
+    rgba(15,23,42,0.5);
+
+    border:
+    1px dashed
+    #334155;
+
+    border-radius: 10px;
+
+}
+
+pre {
+
+    white-space: pre-wrap;
+
+    word-wrap: break-word;
+
+    color: #a7f3d0;
+
+    background: #020617;
+
+    padding: 15px;
+
+    border-radius: 8px;
+
+    margin-top: 10px;
+
+}
+
+@media(max-width:1000px) {
+
+    .code-grid,
+    .dashboard,
+    .explain-grid,
+    .complexity-grid,
+    .feature-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .stats {
+
+        grid-template-columns:
+        repeat(3,1fr);
+
+    }
+
+}
+
+@media(max-width:700px) {
+
+    .navbar {
+
+        padding: 0 20px;
+
+    }
+
+    .status {
+
+        display: none;
+
+    }
+
+    .hero h1 {
+
+        font-size: 31px;
+
+    }
+
+    .tabs {
+
+        grid-template-columns:
+        1fr 1fr;
+
+    }
+
+    .toolbar {
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        align-items: stretch;
+
+    }
+
+    .stats {
+
+        grid-template-columns:
+        1fr 1fr;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+
+🛡️ CodeGuard <span>AI</span>
+
+</div>
+
+<div class="status">
+
+<div class="status-dot"></div>
+
+Analysis Engine Ready
+
+</div>
+
+</nav>
+
+
+<section class="hero">
+
+<h1>
+AI Code Review & Optimization
+</h1>
+
+<p>
+
+Your intelligent software engineering assistant.
+Detect bugs, understand why they happen,
+find security vulnerabilities, optimize algorithms,
+and improve your code quality.
+
+</p>
+
+</section>
+
+
+<main class="container">
+
+
+<div class="tabs">
+
+<button
+class="tab active"
+onclick="openTab('review',this)"
+>
+🔍 Code Review
+</button>
+
+<button
+class="tab"
+onclick="openTab('explain',this)"
+>
+🧠 Explain
+</button>
+
+<button
+class="tab"
+onclick="openTab('optimize',this)"
+>
+🚀 Optimize
+</button>
+
+<button
+class="tab"
+onclick="openTab('ai',this)"
+>
+🧪 Test & AI
+</button>
+
+</div>
+
+
+<!-- REVIEW -->
+
+<section
+id="review"
+class="tab-content active"
+>
+
+<div class="toolbar">
+
+<div class="language-box">
+
+<label>Language</label>
+
+<select id="language">
+
+<option value="python">
+Python
+</option>
+
+<option value="javascript">
+JavaScript
+</option>
+
+<option value="java">
+Java
+</option>
+
+<option value="cpp">
+C++
+</option>
+
+</select>
+
+</div>
+
+<button
+class="primary-btn"
+onclick="analyzeCode()"
+>
+
+🔍 Analyze Code
+
+</button>
+
+</div>
+
+
+<div class="code-grid">
+
+
+<div class="panel">
+
+<div class="panel-header">
+
+<div class="original-title">
+
+❌ Original Code
+
+</div>
+
+<span class="badge">
+
+INPUT
+
+</span>
+
+</div>
+
+
+<textarea id="code">def find_duplicate(arr):
+
+    seen = set()
+
+    for value in arr:
+
+        if value in seen:
+
+            return True
+
+        seen.add(value)
+
+    return False
+
+
+password = "admin123"</textarea>
+
+</div>
+
+
+<div class="panel">
+
+<div class="panel-header">
+
+<div class="optimized-title">
+
+🚀 AI Improved Code
+
+</div>
+
+<span class="badge">
+
+AI OUTPUT
+
+</span>
+
+</div>
+
+
+<textarea
+id="optimizedCode"
+readonly
+placeholder="Your improved code will appear here after analysis..."
+></textarea>
+
+</div>
+
+
+</div>
+
+
+<div
+id="loader"
+class="loader"
+>
+
+🤖 CodeGuard AI is analyzing your code...
+
+</div>
+
+
+<div class="stats">
+
+
+<div class="stat-card">
+
+<span class="stat-label">
+Quality Score
+</span>
+
+<strong
+class="stat-value"
+id="score"
+>
+--
+</strong>
+
+</div>
+
+
+<div class="stat-card">
+
+<span class="stat-label">
+Issues
+</span>
+
+<strong
+class="stat-value"
+id="issueCount"
+>
+--
+</strong>
+
+</div>
+
+
+<div class="stat-card">
+
+<span class="stat-label">
+Complexity
+</span>
+
+<strong
+class="stat-value"
+id="complexity"
+>
+--
+</strong>
+
+</div>
+
+
+<div class="stat-card">
+
+<span class="stat-label">
+Functions
+</span>
+
+<strong
+class="stat-value"
+id="functions"
+>
+--
+</strong>
+
+</div>
+
+
+<div class="stat-card">
+
+<span class="stat-label">
+Loops
+</span>
+
+<strong
+class="stat-value"
+id="loops"
+>
+--
+</strong>
+
+</div>
+
+
+</div>
+
+
+<div class="dashboard"
+style="margin-top:25px;"
+>
+
+
+<div class="review-card">
+
+<h3>
+📊 Code Quality Summary
+</h3>
+
+<div
+class="score-big"
+id="scoreBig"
+>
+--
+</div>
+
+<div class="score-description">
+Overall CodeGuard AI Quality Score
+</div>
+
+</div>
+
+
+<div class="review-card">
+
+<h3>
+🧠 Quick Review
+</h3>
+
+<div
+class="summary-box"
+id="summary"
+>
+Run the analysis to see your code review.
+</div>
+
+</div>
+
+
+</div>
+
+
+<div style="margin-top:25px;">
+
+<h2>
+🐛 Detected Problems
+</h2>
+
+<div
+id="issues"
+style="margin-top:15px;"
+>
+
+<div class="empty">
+
+Run CodeGuard AI analysis to detect bugs,
+security risks and performance issues.
+
+</div>
+
+</div>
+
+</div>
+
+
+</section>
+
+
+<!-- EXPLAIN -->
+
+<section
+id="explain"
+class="tab-content"
+>
+
+<div class="explain-grid">
+
+
+<div class="explain-card">
+
+<h3>
+📍 Error Location
+</h3>
+
+<p id="errorLocation">
+Analyze your code to see the exact error location.
+</p>
+
+</div>
+
+
+<div class="explain-card">
+
+<h3>
+❌ What Is Wrong?
+</h3>
+
+<p id="whatWrong">
+The analyzer will explain the problem.
+</p>
+
+</div>
+
+
+<div class="explain-card">
+
+<h3>
+🧠 Why Does It Matter?
+</h3>
+
+<p id="whyMatter">
+The impact of the issue will appear here.
+</p>
+
+</div>
+
+
+<div class="explain-card">
+
+<h3>
+🔧 How Should You Fix It?
+</h3>
+
+<p id="howFix">
+The recommended solution will appear here.
+</p>
+
+</div>
+
+
+<div class="explain-card full">
+
+<h3>
+👨‍💻 Senior Developer Explanation
+</h3>
+
+<p id="seniorReview">
+Run analysis to receive a developer-level explanation.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- OPTIMIZE -->
+
+<section
+id="optimize"
+class="tab-content"
+>
+
+
+<div class="complexity-grid">
+
+
+<div class="complexity-card">
+
+<h3>
+🐌 Original Approach
+</h3>
+
+<div class="complexity-row">
+
+<span>
+Time Complexity
+</span>
+
+<strong id="beforeTime">
+--
+</strong>
+
+</div>
+
+<div class="complexity-row">
+
+<span>
+Space Complexity
+</span>
+
+<strong id="beforeSpace">
+--
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="complexity-card">
+
+<h3>
+🚀 Optimized Approach
+</h3>
+
+<div class="complexity-row">
+
+<span>
+Time Complexity
+</span>
+
+<strong id="afterTime">
+--
+</strong>
+
+</div>
+
+<div class="complexity-row">
+
+<span>
+Space Complexity
+</span>
+
+<strong id="afterSpace">
+--
+</strong>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div
+class="optimization-list"
+id="optimization"
+>
+
+<div class="empty">
+
+Run CodeGuard AI analysis to receive
+algorithm and performance recommendations.
+
+</div>
+
+</div>
+
+
+</section>
+
+
+<!-- AI -->
+
+<section
+id="ai"
+class="tab-content"
+>
+
+
+<div class="feature-grid">
+
+
+<div class="feature-card">
+
+<div class="feature-icon">
+🧪
+</div>
+
+<h3>
+Automatic Test Generator
+</h3>
+
+<p>
+
+Generate normal, edge, boundary and
+invalid-input test cases.
+
+</p>
+
+<button
+class="feature-btn"
+onclick="generateTests()"
+>
+
+🧪 Generate Test Cases
+
+</button>
+
+<div id="testResults"></div>
+
+</div>
+
+
+<div class="feature-card">
+
+<div class="feature-icon">
+📝
+</div>
+
+<h3>
+AI Documentation Generator
+</h3>
+
+<p>
+
+Generate professional documentation
+for your Python code.
+
+</p>
+
+<button
+class="feature-btn"
+onclick="generateDocs()"
+>
+
+📝 Generate Documentation
+
+</button>
+
+<div id="docsResults"></div>
+
+</div>
+
+
+<div class="feature-card full">
+
+<div class="feature-icon">
+🤖
+</div>
+
+<h3>
+Ask CodeGuard AI
+</h3>
+
+<p>
+
+Ask questions about your analyzed code.
+
+</p>
+
+<div class="chat-box">
+
+<input
+class="chat-input"
+id="chatInput"
+placeholder="Why is this algorithm slow?"
+>
+
+<button
+class="feature-btn"
+onclick="askAI()"
+>
+
+💬 Ask AI
+
+</button>
+
+<div id="chatResponse"></div>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<script>
+
+let latestAnalysis = null;
+
+
+function openTab(tabId, button) {
+
+    document
+    .querySelectorAll(".tab-content")
+    .forEach(tab => {
+
+        tab.classList.remove("active");
+
+    });
+
+    document
+    .querySelectorAll(".tab")
+    .forEach(tab => {
+
+        tab.classList.remove("active");
+
+    });
+
+    document
+    .getElementById(tabId)
+    .classList.add("active");
+
+    button.classList.add("active");
+
+}
+
+
+async function analyzeCode() {
+
+    const code =
+    document
+    .getElementById("code")
+    .value;
+
+    const language =
+    document
+    .getElementById("language")
+    .value;
+
+    const loader =
+    document
+    .getElementById("loader");
+
+    if (!code.trim()) {
+
+        alert(
+            "Please enter some code."
+        );
+
+        return;
+
+    }
+
+    loader.style.display = "block";
+
+    try {
+
+        const response =
+        await fetch(
+            "/analyze",
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type":
+                    "application/json"
+
+                },
+
+                body:
+                JSON.stringify({
+
+                    code: code,
+
+                    language: language
+
+                })
+
+            }
+        );
+
+
+        const data =
+        await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Analysis failed."
+            );
+
+        }
+
+
+        latestAnalysis = data;
+
+        displayResults(data);
+
+
+    } catch(error) {
+
+        console.error(error);
+
+        alert(
+            "Unable to analyze code.\n\n" +
+            error.message
+        );
+
+    } finally {
+
+        loader.style.display = "none";
+
+    }
+
+}
+
+
+function displayResults(data) {
+
+    document
+    .getElementById("score")
+    .innerText =
+    `${data.score ?? "--"}/100`;
+
+
+    document
+    .getElementById("scoreBig")
+    .innerText =
+    `${data.score ?? "--"}/100`;
+
+
+    document
+    .getElementById("issueCount")
+    .innerText =
+    data.issues
+    ?
+    data.issues.length
+    :
+    0;
+
+
+    document
+    .getElementById("complexity")
+    .innerText =
+    data.metrics?.complexity_level
+    ||
+    "--";
+
+
+    document
+    .getElementById("functions")
+    .innerText =
+    data.metrics?.functions
+    ??
+    0;
+
+
+    document
+    .getElementById("loops")
+    .innerText =
+    data.metrics?.loops
+    ??
+    0;
+
+
+    document
+    .getElementById("summary")
+    .innerText =
+    data.summary
+    ||
+    "No summary available.";
+
+
+    document
+    .getElementById("seniorReview")
+    .innerText =
+    data.senior_developer_explanation
+    ||
+    data.summary
+    ||
+    "No explanation available.";
+
+
+    document
+    .getElementById("optimizedCode")
+    .value =
+    data.optimized_code
+    ||
+    data.original_code
+    ||
+    "";
+
+
+    displayIssues(
+        data.issues
+    );
+
+
+    displayExplanation(
+        data.issues
+    );
+
+
+    displayOptimization(
+        data.optimization
+    );
+
+
+    if(data.optimization) {
+
+        document
+        .getElementById("beforeTime")
+        .innerText =
+        data.optimization.before_time
+        ||
+        "--";
+
+
+        document
+        .getElementById("afterTime")
+        .innerText =
+        data.optimization.after_time
+        ||
+        "--";
+
+
+        document
+        .getElementById("beforeSpace")
+        .innerText =
+        data.optimization.before_space
+        ||
+        "--";
+
+
+        document
+        .getElementById("afterSpace")
+        .innerText =
+        data.optimization.after_space
+        ||
+        "--";
+
+    }
+
+}
+
+
+function displayIssues(issues) {
+
+    const container =
+    document
+    .getElementById("issues");
+
+
+    if(
+        !issues ||
+        issues.length === 0
+    ) {
+
+        container.innerHTML = `
+
+        <div class="empty">
+
+        ✅ No major issues detected.
+
+        </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+
+    issues
+    .map(issue => {
+
+        const explanation =
+        issue.explanation ||
+        {};
+
+
+        const severity =
+        (
+            issue.severity ||
+            "Low"
+        )
+        .toLowerCase();
+
+
+        return `
+
+        <div class="issue">
+
+        <div class="issue-header">
+
+        <span class="severity ${severity}">
+
+        ${escapeHTML(
+            issue.severity ||
+            "Low"
+        )}
+
+        </span>
+
+        <span class="issue-name">
+
+        ${escapeHTML(
+            issue.type ||
+            "Issue"
+        )}
+
+        </span>
+
+        </div>
+
+
+        <div class="issue-detail">
+
+        <strong>
+        📍 Location
+        </strong>
+
+        <p>
+        Line ${issue.line || "Unknown"}
+        </p>
+
+        </div>
+
+
+        <div class="issue-detail">
+
+        <strong>
+        ❌ What is wrong?
+        </strong>
+
+        <p>
+
+        ${escapeHTML(
+            explanation.what_is_wrong ||
+            issue.message ||
+            "No details available."
+        )}
+
+        </p>
+
+        </div>
+
+
+        <div class="issue-detail">
+
+        <strong>
+        🧠 Why does it matter?
+        </strong>
+
+        <p>
+
+        ${escapeHTML(
+            explanation.why_it_matters ||
+            "Review this issue carefully."
+        )}
+
+        </p>
+
+        </div>
+
+
+        <div class="issue-detail">
+
+        <strong>
+        🔧 How should you fix it?
+        </strong>
+
+        <p>
+
+        ${escapeHTML(
+            explanation.recommended_action ||
+            issue.suggestion ||
+            "No recommendation available."
+        )}
+
+        </p>
+
+        </div>
+
+        </div>
+
+        `;
+
+    })
+    .join("");
+
+}
+
+
+function displayExplanation(issues) {
+
+    if(
+        !issues ||
+        issues.length === 0
+    ) {
+
+        return;
+
+    }
+
+
+    const first =
+    issues[0];
+
+
+    const explanation =
+    first.explanation ||
+    {};
+
+
+    document
+    .getElementById("errorLocation")
+    .innerText =
+    `Line ${first.line || "Unknown"} — ${first.type || "Issue"}`;
+
+
+    document
+    .getElementById("whatWrong")
+    .innerText =
+    explanation.what_is_wrong
+    ||
+    first.message
+    ||
+    "No details available.";
+
+
+    document
+    .getElementById("whyMatter")
+    .innerText =
+    explanation.why_it_matters
+    ||
+    "This issue may affect your application.";
+
+
+    document
+    .getElementById("howFix")
+    .innerText =
+    explanation.recommended_action
+    ||
+    first.suggestion
+    ||
+    "No recommendation available.";
+
+}
+
+
+function displayOptimization(optimization) {
+
+    const container =
+    document
+    .getElementById("optimization");
+
+
+    if(
+        !optimization ||
+        !optimization.optimizations ||
+        optimization.optimizations.length === 0
+    ) {
+
+        container.innerHTML = `
+
+        <div class="empty">
+
+        ✅ No major algorithmic optimization detected.
+
+        </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+
+    optimization
+    .optimizations
+    .map(item => `
+
+    <div class="optimization-card">
+
+    <h3>
+    🚀 ${escapeHTML(
+        item.title ||
+        "Optimization Opportunity"
+    )}
+    </h3>
+
+    <p>
+
+    ${escapeHTML(
+        item.explanation ||
+        "Optimization opportunity detected."
+    )}
+
+    </p>
+
+    <p>
+
+    <strong>
+    Recommended Algorithm:
+    </strong>
+
+    </p>
+
+    <span class="algorithm-tag">
+
+    ${escapeHTML(
+        item.recommended_algorithm ||
+        "Efficient Algorithm"
+    )}
+
+    </span>
+
+    <p>
+
+    <strong>
+    Performance Benefit:
+    </strong>
+
+    ${escapeHTML(
+        item.benefit ||
+        "Improved performance."
+    )}
+
+    </p>
+
+    </div>
+
+    `)
+    .join("");
+
+}
+
+
+async function generateTests() {
+
+    const output =
+    document
+    .getElementById("testResults");
+
+
+    const code =
+    document
+    .getElementById("code")
+    .value;
+
+
+    if(!code.trim()) {
+
+        alert(
+            "Please enter code first."
+        );
+
+        return;
+
+    }
+
+
+    output.innerHTML = `
+    <div class="empty">
+    🤖 Generating test cases...
+    </div>
+    `;
+
+
+    try {
+
+        const response =
+        await fetch(
+            "/ai/test",
+            {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type":
+                    "application/json"
+                },
+
+                body:
+                JSON.stringify({
+                    code: code
+                })
+
+            }
+        );
+
+
+        const data =
+        await response.json();
+
+
+        if(!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Test generation failed."
+            );
+
+        }
+
+
+        output.innerHTML = `
+
+        <pre>${escapeHTML(
+            data.result
+        )}</pre>
+
+        `;
+
+
+    } catch(error) {
+
+        output.innerHTML = `
+
+        <div class="empty">
+
+        ❌ ${escapeHTML(
+            error.message
+        )}
+
+        </div>
+
+        `;
+
+    }
+
+}
+
+
+async function generateDocs() {
+
+    const output =
+    document
+    .getElementById("docsResults");
+
+
+    const code =
+    document
+    .getElementById("code")
+    .value;
+
+
+    if(!code.trim()) {
+
+        alert(
+            "Please enter code first."
+        );
+
+        return;
+
+    }
+
+
+    output.innerHTML = `
+    <div class="empty">
+    🤖 Generating documentation...
+    </div>
+    `;
+
+
+    try {
+
+        const response =
+        await fetch(
+            "/ai/documentation",
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type":
+                    "application/json"
+
+                },
+
+                body:
+                JSON.stringify({
+                    code: code
+                })
+
+            }
+        );
+
+
+        const data =
+        await response.json();
+
+
+        if(!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Documentation generation failed."
+            );
+
+        }
+
+
+        output.innerHTML = `
+
+        <pre>${escapeHTML(
+            data.result
+        )}</pre>
+
+        `;
+
+
+    } catch(error) {
+
+        output.innerHTML = `
+
+        <div class="empty">
+
+        ❌ ${escapeHTML(
+            error.message
+        )}
+
+        </div>
+
+        `;
+
+    }
+
+}
+
+
+async function askAI() {
+
+    const input =
+    document
+    .getElementById("chatInput");
+
+
+    const responseBox =
+    document
+    .getElementById("chatResponse");
+
+
+    const question =
+    input.value.trim();
+
+
+    const code =
+    document
+    .getElementById("code")
+    .value;
+
+
+    if(!code.trim()) {
+
+        alert(
+            "Please enter code first."
+        );
+
+        return;
+
+    }
+
+
+    if(!question) {
+
+        alert(
+            "Please enter a question."
+        );
+
+        return;
+
+    }
+
+
+    responseBox.innerHTML = `
+
+    <div class="empty">
+
+    🤖 CodeGuard AI is thinking...
+
+    </div>
+
+    `;
+
+
+    try {
+
+        const response =
+        await fetch(
+            "/ai/chat",
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type":
+                    "application/json"
+
+                },
+
+                body:
+                JSON.stringify({
+
+                    code: code,
+
+                    question: question
+
+                })
+
+            }
+        );
+
+
+        const data =
+        await response.json();
+
+
+        if(!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "AI request failed."
+            );
+
+        }
+
+
+        responseBox.innerHTML = `
+
+        <pre>${escapeHTML(
+            data.result
+        )}</pre>
+
+        `;
+
+
+    } catch(error) {
+
+        responseBox.innerHTML = `
+
+        <div class="empty">
+
+        ❌ ${escapeHTML(
+            error.message
+        )}
+
+        </div>
+
+        `;
+
+    }
+
+}
+
+
+function escapeHTML(value) {
+
+    const div =
+    document.createElement("div");
+
+    div.textContent =
+    String(value ?? "");
+
+    return div.innerHTML;
+
+}
+
+</script>
+
+</body>
+
+</html>
